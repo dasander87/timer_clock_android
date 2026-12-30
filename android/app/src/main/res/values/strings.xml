@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Timer Clock</string>
+    <string name="title_activity_main">Timer Clock</string>
+    <string name="package_name">com.greyhoundpicking.timerclock</string>
+    <string name="custom_url_scheme">com.greyhoundpicking.timerclock</string>
+</resources>
