@@ -1,0 +1,965 @@
+
+
+  body.running .display {
+    background: transparent;
+    font-size: clamp(3.4rem, 19vw, 15rem);
+    cursor: pointer;
+  }
+
+  body.running.lead-active .display {
+    font-size: clamp(5rem, 34vw, 18rem);
+  }
+
+  #runningControls {
+    display: none;
+    margin-top: 24px;
+    justify-content: center;
+    z-index: 6;
+  }
+
+  body.running #runningControls {
+    display: flex;
+  }
+
+  .stop-run-btn {
+    background: #dc2626;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 14px;
+    padding: 14px 36px;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    min-width: 190px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .stop-run-btn:active {
+    transform: scale(0.96);
+  }
+
+  .bg-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .bg-thumb {
+    position: relative;
+    height: 56px;
+    border-radius: 8px;
+    border: 2px solid #444;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .bg-thumb.active {
+    border-color: #ff8c00;
+    box-shadow: 0 0 0 2px #ff8c00;
+  }
+
+  .bg-thumb-del {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .help-box {
+    background: #24242b;
+    border: 1px solid #383842;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #e4e4e7;
+  }
+
+  .help-box ul {
+    padding-left: 18px;
+    margin: 6px 0 10px;
+  }
+
+  .help-box li {
+    margin-bottom: 4px;
+  }
+
+  #drawerBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+
+  #drawerBackdrop.open { display: block; }
+
+  #drawer {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #18181c;
+    color: #f4f4f6;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    padding: 18px 16px 32px;
+    z-index: 30;
+  }
+
+  #drawer.open { display: block; }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+  }
+
+  .drawer-title { font-size: 1.15rem; font-weight: 800; }
+
+  .drawer-close {
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 700;
+  }
+
+  .sec { margin-bottom: 18px; }
+
+  .sec-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #b5b5c0;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .swatch {
+    height: 42px;
+    border-radius: 8px;
+    border: 2px solid #444;
+    cursor: pointer;
+  }
+
+  .swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px #ff8c00;
+  }
+
+  .row-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .drawer-btn {
+    flex: 1 1 0;
+    background: #ff8c00;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .drawer-btn.secondary {
+    background: #333;
+    color: #fff;
+  }
+
+  .drawer-btn.active {
+    outline: 2px solid #ffffff;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  .slider-row input {
+    flex: 1;
+    accent-color: #ff8c00;
+  }
+
+  .sound-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #24242b;
+    border: 1px solid #383842;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .sound-row.active {
+    border-color: #ff8c00;
+    background: #2e2418;
+  }
+
+  .sound-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  .test-btn {
+    background: #ff8c00;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <div id="bgLayer"></div>
+  <div id="dimLayer"></div>
+
+  <div id="app">
+    <div class="top-bar">
+      <button class="pill-btn" id="modeBtn" type="button">Timer (Down)</button>
+      <button class="pill-btn" id="leadBtn" type="button">Lead: 00s</button>
+      <button class="pill-btn" id="menuBtn" type="button">Menu</button>
+    </div>
+
+    <div class="display" id="display"></div>
+    <div id="runningControls">
+      <button class="stop-run-btn" id="stopRunBtn" type="button">&#9632; STOP</button>
+    </div>
+    <div class="hint" id="hint">Tap HH/MM/SS or Lead, then − / +</div>
+
+    <div class="controls">
+      <button class="ctl-btn" id="decBtn" type="button">−</button>
+      <button class="ctl-btn primary" id="okBtn" type="button">START</button>
+      <button class="ctl-btn" id="incBtn" type="button">+</button>
+      <button class="ctl-btn" id="resetBtn" type="button">RESET</button>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop"></div>
+  <div id="drawer">
+    <div class="drawer-head">
+      <span class="drawer-title">Settings</span>
+      <button class="drawer-close" id="closeDrawerBtn" type="button">Close</button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">Background Color</div>
+      <div class="swatches" id="swatches">
+        <button class="swatch" type="button" data-bg="#ff8c00" data-fg="#111111" style="background:#ff8c00"></button>
+        <button class="swatch" type="button" data-bg="#121214" data-fg="#ff8c00" style="background:#121214"></button>
+        <button class="swatch" type="button" data-bg="#0d253f" data-fg="#00e5ff" style="background:#0d253f"></button>
+        <button class="swatch" type="button" data-bg="#1b3a24" data-fg="#a3e635" style="background:#1b3a24"></button>
+        <button class="swatch" type="button" data-bg="#3d0c11" data-fg="#fca5a5" style="background:#3d0c11"></button>
+        <button class="swatch" type="button" data-bg="#2a0845" data-fg="#e9d5ff" style="background:#2a0845"></button>
+        <button class="swatch" type="button" data-bg="#0f172a" data-fg="#38bdf8" style="background:#0f172a"></button>
+        <button class="swatch" type="button" data-bg="#f8f9fa" data-fg="#111111" style="background:#f8f9fa"></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">Background Picture</div>
+      <div class="row-btns">
+        <label class="drawer-btn" for="bgFileInput">Set Image</label>
+        <input id="bgFileInput" type="file" accept="image/*" style="display:none" />
+        <button class="drawer-btn secondary" id="clearImgBtn" type="button">Clear Image</button>
+      </div>
+
+      <div class="row-btns" id="fitButtons" style="margin-top:8px">
+        <button class="drawer-btn secondary" type="button" data-fit="cover">Cover</button>
+        <button class="drawer-btn secondary" type="button" data-fit="contain">Fit</button>
+        <button class="drawer-btn secondary" type="button" data-fit="stretch">Stretch</button>
+        <button class="drawer-btn secondary" type="button" data-fit="tile">Tile</button>
+      </div>
+
+      <div class="row-btns" id="alignButtons" style="margin-top:8px">
+        <button class="drawer-btn secondary" type="button" data-pos="center top">Top</button>
+        <button class="drawer-btn secondary" type="button" data-pos="center center">Center</button>
+        <button class="drawer-btn secondary" type="button" data-pos="center bottom">Bottom</button>
+      </div>
+
+      <div class="slider-row">
+        <span>Zoom</span>
+        <input id="zoomRange" type="range" min="50" max="200" step="5" value="100" />
+        <span id="zoomLabel">100%</span>
+      </div>
+
+      <div class="slider-row">
+        <span>Dim</span>
+        <input id="dimRange" type="range" min="0" max="80" value="35" />
+        <span id="dimLabel">35%</span>
+      </div>
+
+      <div class="bg-gallery" id="bgGallery"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">Alert Sound</div>
+      <div class="row-btns" style="margin-bottom:10px">
+        <label class="drawer-btn" for="audioFileInput">Import Sound</label>
+        <input id="audioFileInput" type="file" accept="audio/*" style="display:none" />
+        <button class="drawer-btn secondary" id="clearAudioBtn" type="button">Remove Custom</button>
+      </div>
+      <div id="soundList">
+        <div class="sound-row" data-sound="flipper"><span class="sound-meta">Flipper Beep</span><button class="test-btn" type="button" data-test="flipper">Test</button></div>
+        <div class="sound-row" data-sound="double"><span class="sound-meta">Double Beep</span><button class="test-btn" type="button" data-test="double">Test</button></div>
+        <div class="sound-row" data-sound="tick"><span class="sound-meta">Countdown Tick</span><button class="test-btn" type="button" data-test="tick">Test</button></div>
+        <div class="sound-row" data-sound="digital"><span class="sound-meta">Digital Alarm</span><button class="test-btn" type="button" data-test="digital">Test</button></div>
+        <div class="sound-row" data-sound="boxing"><span class="sound-meta">Boxing Bell</span><button class="test-btn" type="button" data-test="boxing">Test</button></div>
+        <div class="sound-row" data-sound="chime"><span class="sound-meta">Chime</span><button class="test-btn" type="button" data-test="chime">Test</button></div>
+        <div class="sound-row" data-sound="pulse"><span class="sound-meta">Retro Pulse</span><button class="test-btn" type="button" data-test="pulse">Test</button></div>
+        <div class="sound-row" data-sound="arcade"><span class="sound-meta">Arcade Win</span><button class="test-btn" type="button" data-test="arcade">Test</button></div>
+        <div class="sound-row" data-sound="radar"><span class="sound-meta">Radar Ping</span><button class="test-btn" type="button" data-test="radar">Test</button></div>
+        <div class="sound-row" data-sound="custom" id="customSoundRow" style="display:none"><span class="sound-meta" id="customSoundName">Custom Sound</span><button class="test-btn" type="button" data-test="custom">Test</button></div>
+        <div class="sound-row" data-sound="silent"><span class="sound-meta">Silent</span><button class="test-btn" type="button" data-test="silent">Test</button></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-label">Help &amp; App Info</div>
+      <div class="help-box">
+        <strong>Quick How-To</strong>
+        <ul>
+          <li><strong>Set time:</strong> Tap HH, MM, SS, or Lead, then tap or hold − / +.</li>
+          <li><strong>Start / Stop:</strong> Tap <strong>START</strong> to begin. While running, tap the red <strong>STOP</strong> button (or tap the clock) to pause/stop.</li>
+          <li><strong>Backgrounds:</strong> Use <strong>Set Image</strong> to upload once—images save on your device so you can tap any thumbnail to switch anytime.</li>
+        </ul>
+        <p><strong>App:</strong> Timer Clock<br />
+           <strong>Version:</strong> 1.0.2<br />
+           <strong>By:</strong> GreyhoundPicking</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+
+  let mode = 'countdown';
+  let running = false;
+  let inLead = false;
+  let alertActive = false;
+  let editField = null;
+
+  let presetSec = 60;
+  let countdownSec = 60;
+  let stopwatchSec = 0;
+  let leadPresetSec = 0;
+  let leadSec = 0;
+  let timerId = null;
+  let audioCtx = null;
+  let customAudioEl = null;
+
+  let bgColor = localStorage.getItem('tc_bg') || '#ff8c00';
+  let fgColor = localStorage.getItem('tc_fg') || '#111111';
+  let soundType = localStorage.getItem('tc_sound') || 'flipper';
+  let dimPct = Number(localStorage.getItem('tc_dim') || '35');
+  let fitMode = localStorage.getItem('tc_fit') || 'cover';
+  let bgPos = localStorage.getItem('tc_pos') || 'center center';
+  let zoomPct = Number(localStorage.getItem('tc_zoom') || '100');
+
+  let bgDataUrl = '';
+  let customAudioDataUrl = '';
+  let customAudioName = localStorage.getItem('tc_custom_audio_name') || 'Custom Sound';
+  let db = null;
+
+  function openDb() {
+    return new Promise(resolve => {
+      if (!('indexedDB' in window)) return resolve(null);
+      try {
+        const req = indexedDB.open('TimerClockDB', 3);
+        req.onupgradeneeded = () => {
+          const d = req.result;
+          if (!d.objectStoreNames.contains('images')) d.createObjectStore('images');
+          if (!d.objectStoreNames.contains('audio')) d.createObjectStore('audio');
+          if (!d.objectStoreNames.contains('bg_list')) d.createObjectStore('bg_list', { keyPath: 'id', autoIncrement: true });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_) {
+        resolve(null);
+      }
+    });
+  }
+
+  function idbPut(storeName, key, val) {
+    if (!db) return;
+    try {
+      const tx = db.transaction(storeName, 'readwrite');
+      const store = tx.objectStore(storeName);
+      if (val) store.put(val, key);
+      else store.delete(key);
+    } catch (_) {}
+  }
+
+  function loadMedia() {
+    if (!db) return;
+    try {
+      const imgReq = db.transaction('images', 'readonly').objectStore('images').get('bg');
+      imgReq.onsuccess = () => {
+        if (imgReq.result) {
+          bgDataUrl = imgReq.result;
+          applyTheme();
+          renderBgGallery();
+        }
+      };
+      const audReq = db.transaction('audio', 'readonly').objectStore('audio').get('custom');
+      audReq.onsuccess = () => {
+        if (audReq.result) {
+          customAudioDataUrl = audReq.result;
+          applyTheme();
+        }
+      };
+    } catch (_) {}
+  }
+
+  function renderBgGallery() {
+    const box = $('bgGallery');
+    if (!db || !box) return;
+    try {
+      const req = db.transaction('bg_list', 'readonly').objectStore('bg_list').getAll();
+      req.onsuccess = () => {
+        const items = req.result || [];
+        box.innerHTML = '';
+        items.forEach(item => {
+          const thumb = document.createElement('div');
+          thumb.className = 'bg-thumb' + (item.dataUrl === bgDataUrl ? ' active' : '');
+          thumb.style.backgroundImage = `url("${item.dataUrl}")`;
+          thumb.title = item.name || 'Saved Background';
+          thumb.onclick = () => {
+            bgDataUrl = item.dataUrl;
+            idbPut('images', 'bg', bgDataUrl);
+            applyTheme();
+            renderBgGallery();
+          };
+
+          const del = document.createElement('button');
+          del.className = 'bg-thumb-del';
+          del.type = 'button';
+          del.textContent = '×';
+          del.onclick = e => {
+            e.stopPropagation();
+            const tx = db.transaction('bg_list', 'readwrite');
+            tx.objectStore('bg_list').delete(item.id);
+            tx.oncomplete = () => {
+              if (bgDataUrl === item.dataUrl) {
+                bgDataUrl = '';
+                idbPut('images', 'bg', '');
+                applyTheme();
+              }
+              renderBgGallery();
+            };
+          };
+
+          thumb.appendChild(del);
+          box.appendChild(thumb);
+        });
+      };
+    } catch (_) {}
+  }
+
+  function ensureAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function tone(freq, durSec, type, startOffset, gainPeak) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (startOffset || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'square';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(gainPeak || 0.14, t0);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + durSec);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + durSec + 0.02);
+    } catch (_) {}
+  }
+
+  function playSound(kind) {
+    const k = kind || soundType;
+    if (k === 'silent') return;
+    if (k === 'custom' && customAudioDataUrl) {
+      try {
+        if (!customAudioEl) customAudioEl = new Audio();
+        customAudioEl.pause();
+        customAudioEl.src = customAudioDataUrl;
+        customAudioEl.currentTime = 0;
+        customAudioEl.play().catch(() => {});
+        return;
+      } catch (_) {}
+    }
+    if (k === 'double') {
+      tone(1046, 0.12, 'square', 0, 0.14);
+      tone(1046, 0.12, 'square', 0.22, 0.14);
+    } else if (k === 'tick') {
+      tone(1400, 0.05, 'triangle', 0, 0.18);
+    } else if (k === 'digital') {
+      [0, 0.22, 0.44, 0.66].forEach(d => tone(2048, 0.11, 'square', d, 0.14));
+    } else if (k === 'boxing') {
+      [0, 0.35, 0.7].forEach(d => tone(587, 0.28, 'triangle', d, 0.22));
+    } else if (k === 'chime') {
+      tone(523.25, 0.45, 'sine', 0, 0.22);
+      tone(659.25, 0.45, 'sine', 0.15, 0.18);
+      tone(783.99, 0.65, 'sine', 0.3, 0.18);
+    } else if (k === 'pulse') {
+      tone(880, 0.14, 'sawtooth', 0, 0.14);
+      tone(440, 0.24, 'sawtooth', 0.14, 0.14);
+    } else if (k === 'arcade') {
+      tone(587.33, 0.12, 'square', 0, 0.14);
+      tone(783.99, 0.12, 'square', 0.13, 0.14);
+      tone(1046.5, 0.26, 'square', 0.26, 0.14);
+    } else if (k === 'radar') {
+      tone(1568, 0.18, 'sine', 0, 0.2);
+      tone(1568, 0.18, 'sine', 0.55, 0.14);
+    } else {
+      tone(1046, 0.16, 'square', 0, 0.14);
+    }
+  }
+
+  function vibrate(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
+  }
+
+  async function setWakeLock(on) {
+    try {
+      const ka = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KeepAwake;
+      if (ka) {
+        if (on) await ka.keepAwake();
+        else await ka.allowSleep();
+      }
+    } catch (_) {}
+  }
+
+  function applyTheme() {
+    const root = document.documentElement.style;
+    root.setProperty('--bg', bgColor);
+    const hasPhoto = Boolean(bgDataUrl);
+    const effectiveFg = hasPhoto && fgColor === '#111111' ? '#ffffff' : fgColor;
+    root.setProperty('--fg', effectiveFg);
+    root.setProperty('--card', hasPhoto ? 'rgba(0, 0, 0, 0.45)' : 'rgba(17, 17, 17, 0.14)');
+    root.setProperty('--dim', hasPhoto ? String(dimPct / 100) : '0');
+
+    const sizeMap = {
+      cover: 'cover',
+      contain: 'contain',
+      stretch: '100% 100%',
+      tile: 'auto'
+    };
+    root.setProperty('--bg-size', sizeMap[fitMode] || 'cover');
+    root.setProperty('--bg-repeat', fitMode === 'tile' ? 'repeat' : 'no-repeat');
+    root.setProperty('--bg-pos', bgPos);
+    root.setProperty('--bg-scale', String(zoomPct / 100));
+
+    $('bgLayer').style.backgroundImage = hasPhoto ? `url("${bgDataUrl}")` : 'none';
+    $('dimRange').value = String(dimPct);
+    $('dimLabel').textContent = `${dimPct}%`;
+    $('zoomRange').value = String(zoomPct);
+    $('zoomLabel').textContent = `${zoomPct}%`;
+
+    document.querySelectorAll('#fitButtons [data-fit]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.fit === fitMode);
+    });
+    document.querySelectorAll('#alignButtons [data-pos]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.pos === bgPos);
+    });
+
+    const hasCustomAudio = Boolean(customAudioDataUrl);
+    $('customSoundRow').style.display = hasCustomAudio ? 'flex' : 'none';
+    $('customSoundName').textContent = customAudioName;
+
+    document.querySelectorAll('.swatch').forEach(el => {
+      el.classList.toggle('active', el.dataset.bg === bgColor);
+    });
+    document.querySelectorAll('.sound-row').forEach(el => {
+      el.classList.toggle('active', el.dataset.sound === soundType);
+    });
+  }
+
+  function splitHMS(total) {
+    const t = Math.max(0, Math.min(359999, total));
+    return { h: Math.floor(t / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
+  }
+
+  function render() {
+    document.body.classList.toggle('running', running);
+    document.body.classList.toggle('lead-active', running && inLead);
+    document.body.classList.toggle('alert', alertActive);
+
+    $('modeBtn').textContent = mode === 'countdown' ? 'Timer (Down)' : 'Timer (Up)';
+    $('leadBtn').textContent = `Lead: ${pad(leadPresetSec)}s`;
+    $('leadBtn').classList.toggle('selected', editField === 'lead');
+
+    const hintMap = {
+      lead: 'Editing LEAD (0–99s) — tap or hold − / +',
+      h: 'Editing HOURS — tap or hold − / +',
+      m: 'Editing MINUTES — tap or hold − / +',
+      s: 'Editing SECONDS — tap or hold − / +'
+    };
+    $('hint').textContent = hintMap[editField] || 'Tap HH/MM/SS or Lead, then − / +';
+
+    const disp = $('display');
+    if (running && inLead) {
+      disp.innerHTML = `<span class="seg">${pad(leadSec)}</span>`;
+    } else {
+      const total = inLead ? leadSec : (mode === 'countdown' ? countdownSec : stopwatchSec);
+      const { h, m, s } = splitHMS(total);
+      if (running && h === 0) {
+        disp.innerHTML = `<span class="seg">${pad(m)}</span>:<span class="seg">${pad(s)}</span>`;
+      } else {
+        disp.innerHTML =
+          `<span class="seg ${editField === 'h' ? 'selected' : ''}" data-seg="h">${pad(h)}</span>:` +
+          `<span class="seg ${editField === 'm' ? 'selected' : ''}" data-seg="m">${pad(m)}</span>:` +
+          `<span class="seg ${editField === 's' ? 'selected' : ''}" data-seg="s">${pad(s)}</span>`;
+
+        disp.querySelectorAll('[data-seg]').forEach(el => {
+          el.onclick = () => {
+            if (running || mode !== 'countdown') return;
+            const k = el.dataset.seg;
+            editField = editField === k ? null : k;
+            render();
+          };
+        });
+      }
+    }
+
+    $('okBtn').textContent = alertActive ? 'CLEAR' : (running ? 'PAUSE' : 'START');
+  }
+
+  function stopTimer() {
+    running = false;
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    setWakeLock(false);
+  }
+
+  function tick() {
+    if (!running) return;
+    if (inLead) {
+      leadSec--;
+      if (leadSec <= 0) {
+        inLead = false;
+        playSound(soundType);
+        vibrate(120);
+      }
+      render();
+      return;
+    }
+    if (mode === 'stopwatch') {
+      stopwatchSec++;
+    } else if (countdownSec > 0) {
+      countdownSec--;
+      if (countdownSec === 0) {
+        stopTimer();
+        alertActive = true;
+        playSound(soundType);
+        vibrate([250, 120, 250, 120, 250]);
+      }
+    }
+    render();
+  }
+
+  function toggleRun() {
+    ensureAudio();
+    if (alertActive) {
+      alertActive = false;
+      inLead = false;
+      countdownSec = presetSec;
+      leadSec = leadPresetSec;
+      render();
+      return;
+    }
+    editField = null;
+    if (!running) {
+      const fresh = mode === 'countdown'
+        ? (countdownSec === presetSec || countdownSec === 0)
+        : (stopwatchSec === 0);
+      if (mode === 'countdown' && countdownSec === 0) countdownSec = presetSec;
+      if (fresh && leadPresetSec > 0) {
+        leadSec = leadPresetSec;
+        inLead = true;
+      }
+      running = true;
+      setWakeLock(true);
+      timerId = setInterval(tick, 1000);
+    } else {
+      stopTimer();
+    }
+    render();
+  }
+
+  function adjust(delta) {
+    if (running) return;
+    if (editField === 'lead') {
+      leadPresetSec = (leadPresetSec + delta + 100) % 100;
+      leadSec = leadPresetSec;
+      render();
+      return;
+    }
+    if (mode !== 'countdown') return;
+    const target = editField || 's';
+    const { h, m, s } = splitHMS(presetSec);
+    let nh = h, nm = m, ns = s;
+    if (target === 'h') nh = (h + delta + 100) % 100;
+    if (target === 'm') nm = (m + delta + 60) % 60;
+    if (target === 's') ns = (s + delta + 60) % 60;
+    presetSec = nh * 3600 + nm * 60 + ns;
+    countdownSec = presetSec;
+    render();
+  }
+
+  function bindHoldRepeat(el, delta) {
+    let delayId = null;
+    let repeatId = null;
+    let firedOnDown = false;
+
+    const clear = () => {
+      if (delayId) { clearTimeout(delayId); delayId = null; }
+      if (repeatId) { clearInterval(repeatId); repeatId = null; }
+    };
+
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      clear();
+      firedOnDown = true;
+      adjust(delta);
+      delayId = setTimeout(() => {
+        repeatId = setInterval(() => adjust(delta), 110);
+      }, 380);
+    });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, clear));
+
+    el.addEventListener('click', () => {
+      if (firedOnDown) { firedOnDown = false; return; }
+      adjust(delta);
+    });
+  }
+
+  function setDrawerOpen(open) {
+    $('drawerBackdrop').classList.toggle('open', open);
+    $('drawer').classList.toggle('open', open);
+  }
+
+  $('modeBtn').onclick = () => {
+    if (running) return;
+    mode = mode === 'countdown' ? 'stopwatch' : 'countdown';
+    editField = null;
+    alertActive = false;
+    inLead = false;
+    render();
+  };
+
+  $('leadBtn').onclick = () => {
+    if (running) return;
+    editField = editField === 'lead' ? null : 'lead';
+    render();
+  };
+
+  $('menuBtn').onclick = () => setDrawerOpen(true);
+  $('closeDrawerBtn').onclick = () => setDrawerOpen(false);
+  $('drawerBackdrop').onclick = () => setDrawerOpen(false);
+
+  bindHoldRepeat($('decBtn'), -1);
+  bindHoldRepeat($('incBtn'), 1);
+  $('okBtn').onclick = toggleRun;
+  $('stopRunBtn').onclick = toggleRun;
+  $('display').onclick = () => { if (running) toggleRun(); };
+
+  $('resetBtn').onclick = () => {
+    stopTimer();
+    inLead = false;
+    alertActive = false;
+    editField = null;
+    countdownSec = presetSec;
+    stopwatchSec = 0;
+    leadSec = leadPresetSec;
+    render();
+  };
+
+  document.querySelectorAll('.swatch').forEach(el => {
+    el.onclick = () => {
+      bgColor = el.dataset.bg;
+      fgColor = el.dataset.fg;
+      try {
+        localStorage.setItem('tc_bg', bgColor);
+        localStorage.setItem('tc_fg', fgColor);
+      } catch (_) {}
+      applyTheme();
+    };
+  });
+
+  document.querySelectorAll('#fitButtons [data-fit]').forEach(btn => {
+    btn.onclick = () => {
+      fitMode = btn.dataset.fit;
+      try { localStorage.setItem('tc_fit', fitMode); } catch (_) {}
+      applyTheme();
+    };
+  });
+
+  document.querySelectorAll('#alignButtons [data-pos]').forEach(btn => {
+    btn.onclick = () => {
+      bgPos = btn.dataset.pos;
+      try { localStorage.setItem('tc_pos', bgPos); } catch (_) {}
+      applyTheme();
+    };
+  });
+
+  $('zoomRange').oninput = e => {
+    zoomPct = Number(e.target.value);
+    try { localStorage.setItem('tc_zoom', String(zoomPct)); } catch (_) {}
+    applyTheme();
+  };
+
+  document.querySelectorAll('.sound-row').forEach(row => {
+    row.onclick = e => {
+      const testKind = e.target && e.target.dataset && e.target.dataset.test;
+      if (testKind) {
+        playSound(testKind);
+        return;
+      }
+      soundType = row.dataset.sound;
+      try { localStorage.setItem('tc_sound', soundType); } catch (_) {}
+      applyTheme();
+    };
+  });
+
+  $('bgFileInput').onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      bgDataUrl = ev.target.result || '';
+      idbPut('images', 'bg', bgDataUrl);
+      if (db && bgDataUrl) {
+        try {
+          const tx = db.transaction('bg_list', 'readwrite');
+          tx.objectStore('bg_list').add({
+            name: file.name || 'Background',
+            dataUrl: bgDataUrl,
+            createdAt: Date.now()
+          });
+          tx.oncomplete = () => renderBgGallery();
+        } catch (_) {}
+      }
+      applyTheme();
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  $('clearImgBtn').onclick = () => {
+    bgDataUrl = '';
+    idbPut('images', 'bg', '');
+    applyTheme();
+    renderBgGallery();
+  };
+
+  $('dimRange').oninput = e => {
+    dimPct = Number(e.target.value);
+    try { localStorage.setItem('tc_dim', String(dimPct)); } catch (_) {}
+    applyTheme();
+  };
+
+  $('audioFileInput').onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      customAudioDataUrl = ev.target.result || '';
+      customAudioName = file.name || 'Custom Sound';
+      try { localStorage.setItem('tc_custom_audio_name', customAudioName); } catch (_) {}
+      idbPut('audio', 'custom', customAudioDataUrl);
+      soundType = 'custom';
+      try { localStorage.setItem('tc_sound', soundType); } catch (_) {}
+      applyTheme();
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  $('clearAudioBtn').onclick = () => {
+    customAudioDataUrl = '';
+    customAudioName = 'Custom Sound';
+    idbPut('audio', 'custom', '');
+    try { localStorage.removeItem('tc_custom_audio_name'); } catch (_) {}
+    if (soundType === 'custom') {
+      soundType = 'flipper';
+      try { localStorage.setItem('tc_sound', soundType); } catch (_) {}
+    }
+    applyTheme();
+  };
+
+  openDb().then(instance => {
+    db = instance;
+    loadMedia();
+    renderBgGallery();
+  });
+
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
